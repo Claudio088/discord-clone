@@ -1,49 +1,38 @@
 "use client";
-
-import { useState, useEffect } from "react";
-import { User, getCurrentUser, setCurrentUser } from "@/lib/store";
-import AuthPage from "@/components/AuthPage";
+import { useEffect, useState } from "react";
+import { supabase } from "@/lib/supabase";
+import type { User } from "@supabase/supabase-js";
+import AuthPage from "@/components/auth/AuthPage";
 import DiscordApp from "@/components/DiscordApp";
+
+export const dynamic = "force-dynamic";
 
 export default function Home() {
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const stored = getCurrentUser();
-    setUser(stored);
-    setLoading(false);
+    supabase.auth.getSession().then(({ data }) => {
+      setUser(data.session?.user ?? null);
+      setLoading(false);
+    });
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((_e, session) => {
+      setUser(session?.user ?? null);
+    });
+    return () => subscription.unsubscribe();
   }, []);
-
-  function handleAuth() {
-    const u = getCurrentUser();
-    setUser(u);
-  }
-
-  function handleLogout() {
-    setCurrentUser(null);
-    setUser(null);
-  }
 
   if (loading) {
     return (
-      <div
-        style={{
-          minHeight: "100vh",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          background: "#313338",
-        }}
-      >
+      <div style={{
+        minHeight: "100vh", display: "flex", alignItems: "center",
+        justifyContent: "center", background: "#313338",
+      }}>
         <div style={{ color: "#b5bac1", fontSize: 16 }}>Carregando...</div>
       </div>
     );
   }
 
-  if (!user) {
-    return <AuthPage onAuth={handleAuth} />;
-  }
-
-  return <DiscordApp currentUser={user} onLogout={handleLogout} />;
+  if (!user) return <AuthPage />;
+  return <DiscordApp userId={user.id} />;
 }

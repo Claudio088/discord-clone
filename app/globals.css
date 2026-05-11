@@ -1,31 +1,53 @@
 @import "tailwindcss";
 
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg-primary: #313338;
+  --bg-secondary: #2b2d31;
+  --bg-tertiary: #1e1f22;
+  --bg-modifier-hover: #35373c;
+  --bg-modifier-active: #404249;
+  --bg-floating: #111214;
+  --text-normal: #dcddde;
+  --text-muted: #949ba4;
+  --text-link: #00a8fc;
+  --brand: #5865f2;
+  --brand-hover: #4752c4;
+  --green: #23a55a;
+  --red: #f23f43;
+  --yellow: #f0b232;
+  --header-height: 48px;
+  --sidebar-width: 240px;
+  --server-sidebar-width: 72px;
+  --members-sidebar-width: 240px;
 }
+
+html, body { height: 100%; overflow: hidden; }
 
 body {
-  background-color: #313338;
-  color: #dcddde;
+  background: var(--bg-primary);
+  color: var(--text-normal);
   font-family: 'gg sans', 'Noto Sans', Whitney, 'Helvetica Neue', Helvetica, Roboto, Arial, sans-serif;
-  overflow: hidden;
+  font-size: 16px;
+  line-height: 1.5;
 }
 
-::-webkit-scrollbar {
-  width: 8px;
-}
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--bg-tertiary); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--bg-floating); }
 
-::-webkit-scrollbar-track {
-  background: transparent;
-}
+input, textarea, button { font-family: inherit; }
 
-::-webkit-scrollbar-thumb {
-  background: #1a1b1e;
-  border-radius: 4px;
-}
+a { color: var(--text-link); text-decoration: none; }
+a:hover { text-decoration: underline; }
 
-::-webkit-scrollbar-thumb:hover {
-  background: #111214;
+.mention {
+  background: rgba(88,101,242,0.3);
+  color: #c9cdfb;
+  border-radius: 3px;
+  padding: 0 2px;
+  cursor: pointer;
 }
+.mention:hover { background: var(--brand); color: #fff; }
